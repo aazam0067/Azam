@@ -8049,26 +8049,6 @@ function toggleFaq(el){
     const quoteId = makeQuoteId();
     const totals = cartTotals(items);
 
-    items.forEach(function(it){
-      const ok = it.priceResult && it.priceResult.ok;
-      saveQuote({
-        quoteId: quoteId,
-        country: selectedCountry.name,
-        currency: ok ? it.priceResult.currency : totals.currency,
-        bookTitle: it.book.title,
-        author: it.book.author,
-        isbn: it.book.isbn,
-        format: ok ? it.priceResult.format : 'Not confirmed',
-        retailPrice: ok ? it.prices.retail : 0,
-        kitabGuruPrice: ok ? it.prices.kgPrice : 0,
-        discount: ok ? it.prices.discountPct + '%' : '',
-        priceSource: ok ? it.priceResult.sourceLabel : 'Not confirmed — needs manual follow-up',
-        sourceMarketplace: ok ? (it.priceResult.marketplace || '') : '',
-        referenceLink: ok ? (it.priceResult.referenceLink || '') : '',
-        contactMethod: ''
-      });
-    });
-
     currentQuote = { quoteId: quoteId, contactMethod: '' };
     cart = [];
     updateCountryLockState();
@@ -8121,7 +8101,6 @@ function toggleFaq(el){
 
   function handleOrderContactClick(method, items, quoteId, totals){
     currentQuote = { quoteId: quoteId, contactMethod: method };
-    updateContactMethod(quoteId, method);
     const toast = document.getElementById('kgcalc-toast');
 
     if (method === 'whatsapp') {
@@ -8139,6 +8118,25 @@ function toggleFaq(el){
       return;
     }
 
+    items.forEach(function(it){
+      const ok = it.priceResult && it.priceResult.ok;
+      saveQuote({
+        quoteId: quoteId,
+        country: selectedCountry ? selectedCountry.name : '',
+        currency: ok ? it.priceResult.currency : totals.currency,
+        bookTitle: it.book.title,
+        author: it.book.author || '',
+        isbn: it.book.isbn || '',
+        format: ok ? it.priceResult.format : 'Not confirmed',
+        retailPrice: ok && it.prices ? it.prices.retail : 0,
+        kitabGuruPrice: ok && it.prices ? it.prices.kgPrice : 0,
+        discount: ok && it.prices ? it.prices.discountPct + '%' : '',
+        priceSource: ok ? it.priceResult.sourceLabel : 'Not confirmed — needs manual follow-up',
+        sourceMarketplace: ok ? (it.priceResult.marketplace || '') : '',
+        referenceLink: ok ? (it.priceResult.referenceLink || '') : '',
+        contactMethod: 'Facebook Messenger'
+      });
+    });
     window.open(FACEBOOK_URL, '_blank', 'noopener');
     notifyFacebookContact({
       quoteId: quoteId,
@@ -8195,7 +8193,6 @@ function toggleFaq(el){
       contactMethod: ''
     };
 
-    saveQuote(currentQuote);
     renderQuoteBox(quoteId, book);
     const requestBox = document.getElementById('kgcalc-quote-box');
     if (requestBox) requestBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8239,7 +8236,6 @@ function toggleFaq(el){
   function handleContactClick(method, book){
     if (currentQuote) {
       currentQuote.contactMethod = method;
-      updateContactMethod(currentQuote.quoteId, method);
     }
     const toast = document.getElementById('kgcalc-toast');
 
@@ -8257,6 +8253,7 @@ function toggleFaq(el){
     }
 
     const quote = currentQuote || {};
+    saveQuote(Object.assign({}, quote, { contactMethod: 'Facebook Messenger' }));
     copyToClipboard(book.title);
     if (toast) toast.textContent = 'Book title copied. Paste it in Messenger.';
     window.open(FACEBOOK_URL, '_blank', 'noopener');
