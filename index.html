@@ -528,6 +528,174 @@ html{scroll-behavior:smooth;}
 </script>
 <!-- End Brevo Conversations chat widget -->
 
+
+<style id="kg-mobile-compact-ux">
+/* Mobile-first spacing pass: keep the current typefaces, imagery and book-cover sizes. */
+@media(max-width:640px){
+  .hero{
+    padding:46px 4vw 16px!important;
+  }
+  .hero-copy{
+    padding:12px 12px 13px!important;
+    border-radius:19px!important;
+  }
+  .hero-copy .hero-badge{
+    max-width:100%;
+    margin:0 auto 10px!important;
+    padding:6px 11px;
+    gap:6px;
+    font-size:.59rem;
+    line-height:1.2;
+    letter-spacing:.045em;
+    white-space:normal;
+    text-align:center;
+  }
+  .hero-h1{
+    font-family:'Cormorant Garamond',serif!important;
+    font-size:clamp(2rem,9.2vw,2.7rem)!important;
+    line-height:1!important;
+    letter-spacing:-.025em!important;
+    margin:0 0 7px!important;
+  }
+  .hero-h1 .accent{
+    font-family:'Inter',sans-serif!important;
+    font-size:.47em!important;
+    font-style:normal!important;
+    font-weight:700!important;
+    line-height:1.12!important;
+    letter-spacing:-.02em!important;
+    margin-top:5px!important;
+  }
+  .hero-sub{
+    max-width:100%!important;
+    margin:0 auto 10px!important;
+    font-size:.79rem!important;
+    line-height:1.35!important;
+    letter-spacing:0!important;
+  }
+  .hero-book-search{
+    display:grid!important;
+    grid-template-columns:18px minmax(0,1fr) auto!important;
+    align-items:center;
+    gap:6px;
+    padding:5px 5px 5px 10px!important;
+    border-radius:12px!important;
+  }
+  .hero-search-icon{
+    width:17px;
+    height:17px;
+  }
+  .hero-book-search input{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    padding:8px 1px!important;
+    font-size:.82rem!important;
+  }
+  .hero-book-search input::placeholder{
+    font-size:.8rem;
+  }
+  .hero-book-search button{
+    grid-column:3!important;
+    grid-row:1;
+    width:auto!important;
+    padding:10px 13px!important;
+    border-radius:9px!important;
+    font-size:.74rem!important;
+  }
+  .hero-search-note{
+    margin:6px 0 0!important;
+    font-size:.62rem!important;
+    line-height:1.2;
+  }
+  .kg-country-indicator{
+    margin:4px auto 0!important;
+    gap:5px;
+    font-size:.65rem;
+    line-height:1.2;
+  }
+  .kg-country-indicator button{
+    padding:2px;
+    font-size:.65rem;
+  }
+  .hero-quiz-cta{
+    margin-top:7px!important;
+    padding:6px 11px!important;
+    gap:6px;
+  }
+  .hero-quiz-cta-q{
+    display:none!important;
+  }
+  .hero-quiz-cta-link{
+    font-size:.69rem!important;
+  }
+
+  /* While searching, collapse the non-essential hero copy to bring results up. */
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode){
+    padding:8px 8px 9px!important;
+  }
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) > .hero-badge,
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) > .hero-h1,
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) > .hero-sub,
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) > .hero-search-note,
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) > .hero-quiz-cta{
+    display:none!important;
+  }
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode) .kg-country-indicator{
+    margin:2px auto 0!important;
+  }
+  .hero-calculator-panel{
+    width:100%!important;
+    margin:7px auto 0!important;
+    padding:11px!important;
+    border-radius:14px!important;
+  }
+  .hero-calculator-heading{
+    padding:0 32px 7px 0!important;
+    font-size:.84rem!important;
+    line-height:1.2;
+  }
+  .hero-calculator-close{
+    top:7px!important;
+    right:7px!important;
+    width:27px!important;
+    height:27px!important;
+    font-size:1.05rem!important;
+  }
+  .hero-calculator-panel .kgcalc-card{
+    padding:0!important;
+  }
+  #kgcalc-results{
+    max-height:min(58vh,460px)!important;
+    margin:7px 0 0!important;
+    gap:6px!important;
+    overscroll-behavior:contain;
+  }
+  #kgcalc-results .kgcalc-result{
+    gap:8px!important;
+    padding:6px 8px!important;
+  }
+  #kgcalc-results .kgcalc-result-title{
+    font-size:.82rem!important;
+    line-height:1.2;
+  }
+  #kgcalc-results .kgcalc-result-author{
+    margin-top:1px;
+    font-size:.71rem!important;
+    line-height:1.2;
+  }
+}
+
+/* Extra-short phones: trim a little more vertical space without shrinking covers. */
+@media(max-width:640px) and (max-height:740px){
+  .hero{padding-top:38px!important;padding-bottom:12px!important;}
+  .hero-copy{padding-top:9px!important;padding-bottom:10px!important;}
+  .hero-copy:has(.hero-calculator-panel.hero-results-mode){padding-top:6px!important;padding-bottom:7px!important;}
+  #kgcalc-results{max-height:52vh!important;}
+}
+</style>
+
 </head>
 <body id="top">
 <!-- NAV -->
@@ -572,16 +740,16 @@ html{scroll-behavior:smooth;}
 <div class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badge">Trusted by 1,700+ readers across 40+ countries</span></div>
 <h1 class="hero-h1">
     <span>Which book are you looking for?</span>
-<span class="accent">Find the eBooks you need at a price that fits your budget.</span>
+<span class="accent">eBooks at a price that fits your budget.</span>
 </h1>
-<p class="hero-sub">Search by title, author, or ISBN to check your Kitab Guru price.</p>
+<p class="hero-sub">Search by title, author or ISBN.</p>
 <form class="hero-book-search" id="hero-book-search-form">
 <svg aria-hidden="true" class="hero-search-icon" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="21"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
 <label class="sr-only" for="hero-book-search-input">Search for a book</label>
-<input autocomplete="off" id="hero-book-search-input" placeholder="Book title, author, or ISBN" type="search"/>
-<button type="submit">Find My Book <span aria-hidden="true">→</span></button>
+<input autocomplete="off" id="hero-book-search-input" placeholder="Title, author or ISBN" type="search"/>
+<button type="submit">Search</button>
 </form>
-<p class="hero-search-note">Instant estimate • No sign-up required</p>
+<p class="hero-search-note">Instant estimate • No sign-up</p>
 <div class="kg-country-indicator" id="kg-country-indicator" aria-live="polite">
 <span id="kg-country-label">Detecting your country…</span>
 <button id="kg-country-change" type="button">Change</button>
