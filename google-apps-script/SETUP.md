@@ -1,9 +1,9 @@
 # Book Price Calculator — backend setup
 
 The calculator on the website talks to a small Google Apps Script "web app"
-that saves each quote into a Google Sheet, emails a notification, and
-serves as a shared price cache. Nothing you enter here is ever visible in
-the website's HTML/JavaScript.
+that saves quotes into a Google Sheet, serves as a shared price cache, and
+emails a notification only when a visitor chooses Facebook Messenger.
+Nothing you enter here is ever visible in the website's HTML/JavaScript.
 
 **Do all of the steps below while logged into `eBooksWorld3622@gmail.com`**
 — Apps Script ties "execute as: me" and Sheet ownership to whichever
@@ -27,8 +27,8 @@ Google account creates and deploys it.
    of [`Code.gs`](./Code.gs) from this folder.
 3. Near the top of the file, fill in:
    - `SPREADSHEET_ID` — the ID you copied in step 1.
-   - `NOTIFY_EMAIL` is already set to `eBooksWorld3622@gmail.com` — change
-     it only if you want notifications to go somewhere else.
+   - `NOTIFY_EMAIL` is already set to `eBooksWorld3622@gmail.com` — this
+     address is notified only when a visitor chooses Facebook Messenger.
 4. Save the project (File → Save, or Ctrl/Cmd+S). Give it a name like
    "Kitab Guru Quotes Backend".
 
@@ -57,8 +57,20 @@ calculator will now save every quote, use the shared price cache, and email
 `eBooksWorld3622@gmail.com` when a new quote comes in.
 
 Until you do this, the calculator still works end-to-end for browsing and
-testing — it just skips the cache lookup and save-to-Sheet steps and shows
-a quiet console note instead of failing.
+testing — it skips the cache lookup and save-to-Sheet steps and shows a
+quiet console note instead of failing. The live Apps Script must also be
+updated and redeployed for Facebook-only email notifications to take effect.
+
+## About email notifications
+
+Quote records are saved silently. WhatsApp and Email clicks do not trigger
+an Apps Script email notification because their message drafts already
+contain the visitor's book details. Only a Facebook Messenger click sends
+an email notification with the selected book(s), country, and available
+price details.
+
+After changing `Code.gs`, use **Deploy → Manage deployments → Edit → New
+version → Deploy** so the live web app uses this notification rule.
 
 ## About the Inquiries tab
 
