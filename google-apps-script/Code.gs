@@ -2,12 +2,11 @@
  * Kitab Guru — Book Price Calculator backend.
  *
  * This script receives quote data from the website's "Know Your Book Price"
- * calculator, appends it to a Google Sheet, emails a notification, serves
- * as a shared price cache so repeated lookups for the same book don't have
- * to hit an external pricing API again, and logs a lead whenever a
- * customer's book/edition couldn't be priced automatically so no interest
- * gets lost. Three tabs are created automatically on first use: "Quotes",
- * "PriceCache", and "Inquiries".
+ * calculator, appends quotes to a Google Sheet, sends an email notification
+ * only when a visitor chooses Facebook Messenger, serves as a shared price
+ * cache, and logs books that could not be priced automatically. Three tabs
+ * are created automatically on first use: "Quotes", "PriceCache", and
+ * "Inquiries".
  *
  * SETUP: see SETUP.md in this same folder for step-by-step instructions.
  * This Sheet and Apps Script project should be created while logged into
@@ -19,7 +18,7 @@
 //    between /d/ and /edit).
 const SPREADSHEET_ID = '1LfDwX3TpEjxzZ3euCWJkBFas0DELaPOLqdHysTM4hE0';
 
-// 2. The email address that receives a notification for every new quote.
+// 2. The email address notified only when a visitor chooses Facebook Messenger.
 const NOTIFY_EMAIL = 'eBooksWorld3622@gmail.com';
 
 // Name of the sheet/tab where quotes are stored.
@@ -61,6 +60,7 @@ function doPost(e) {
     if (action === 'getCachedPrice') return handleGetCachedPrice(body);
     if (action === 'cachePrice') return handleCachePrice(body);
     if (action === 'logInquiry') return handleLogInquiry(body);
+    if (action === 'facebookContact') return handleFacebookContact(body);
     if (action === 'checkRetailerPrice') return handleCheckRetailerPrice(body);
     if (action === 'debugRetailerPrice') return handleDebugRetailerPrice(body);
 
@@ -95,8 +95,8 @@ function handleSaveQuote(data) {
     'New'
   ]);
 
-  sendNotificationEmail_(data);
-
+  // Saving a quote is silent. Email notifications are sent only by
+  // handleFacebookContact when the visitor explicitly chooses Messenger.
   return jsonResponse({ ok: true, quoteId: data.quoteId });
 }
 
@@ -125,6 +125,14 @@ function handleLogInquiry(data) {
     data.edition || '',
     data.isbn || ''
   ]);
+  return jsonResponse({ ok: true });
+}
+
+function handleFacebookContact(data) {
+  if (String(data.contactMethod || '') !== 'Facebook Messenger') {
+    return jsonResponse({ ok: false, error: 'Facebook Messenger selection required' });
+  }
+  sendFacebookNotification_(data);
   return jsonResponse({ ok: true });
 }
 
@@ -411,28 +419,50 @@ function getSheet_() {
   return sheet;
 }
 
-function sendNotificationEmail_(data) {
+function sendFacebookNotification_(data) {
   if (!NOTIFY_EMAIL) return;
 
-  const subject = 'New KG Quote ' + (data.country || '');
+  const books = Array.isArray(data.books) ? data.books : [];
+  const bookLines = books.length
+    ? books.map(function(book, index) {
+        return [
+          (index + 1) + '. ' + (book.title || book.bookTitle || 'Book'),
+          book.author ? 'Author: ' + book.author : '',
+          book.edition ? 'Edition: ' + book.edition : '',
+          book.isbn ? 'ISBN: ' + book.isbn : '',
+          book.format ? 'Format: ' + book.format : '',
+          book.retailPrice != null ? 'Retail price: ' + (book.currency || data.currency || '') + ' ' + book.retailPrice : '',
+          book.kitabGuruPrice != null ? 'Kitab Guru price: ' + (book.currency || data.currency || '') + ' ' + book.kitabGuruPrice : '',
+          book.priceSource ? 'Price source: ' + book.priceSource : ''
+        ].filter(Boolean).join('\\n');
+      }).join('\\n\\n')
+    : [
+        data.bookTitle || 'Book enquiry',
+        data.author ? 'Author: ' + data.author : '',
+        data.edition ? 'Edition: ' + data.edition : '',
+        data.isbn ? 'ISBN: ' + data.isbn : ''
+      ].filter(Boolean).join('\\n');
+
+  const titles = books.map(function(book) {
+    return book.title || book.bookTitle || 'Book';
+  }).join(', ') || data.bookTitle || 'Book enquiry';
+
+  const subject = 'Kitab Guru — Facebook Messenger request (' + (data.country || 'Country unknown') + ')';
   const body = [
-    'New Kitab Guru Quote',
+    'A visitor chose Facebook Messenger on Kitab Guru.',
     '',
-    'Quote ID: ' + (data.quoteId || ''),
     'Country: ' + (data.country || ''),
-    'Book: ' + (data.bookTitle || ''),
-    'Author: ' + (data.author || ''),
-    'ISBN: ' + (data.isbn || ''),
-    'Format: ' + (data.format || ''),
-    'Retail Price: ' + (data.currency || '') + ' ' + (data.retailPrice || ''),
-    'Kitab Guru Price: ' + (data.currency || '') + ' ' + (data.kitabGuruPrice || ''),
-    'Discount: ' + (data.discount || ''),
-    'Currency: ' + (data.currency || ''),
-    'Price Source: ' + (data.priceSource || ''),
-    'Reference Link: ' + (data.referenceLink || 'N/A'),
-    'Contact Method: ' + (data.contactMethod || 'Not yet chosen'),
+    'Quote ID: ' + (data.quoteId || 'Not applicable'),
+    'Books: ' + titles,
+    '',
+    bookLines,
+    '',
+    data.retailTotal != null ? 'Retail total: ' + (data.currency || '') + ' ' + data.retailTotal : '',
+    data.kitabGuruTotal != null ? 'Kitab Guru total: ' + (data.currency || '') + ' ' + data.kitabGuruTotal : '',
+    data.priceStatus ? 'Price status: ' + data.priceStatus : '',
+    '',
     'Date/Time: ' + new Date().toString()
-  ].join('\n');
+  ].filter(Boolean).join('\\n');
 
   MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
 }
