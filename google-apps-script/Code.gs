@@ -434,14 +434,14 @@ function sendFacebookNotification_(data) {
           book.retailPrice != null ? 'Retail price: ' + (book.currency || data.currency || '') + ' ' + book.retailPrice : '',
           book.kitabGuruPrice != null ? 'Kitab Guru price: ' + (book.currency || data.currency || '') + ' ' + book.kitabGuruPrice : '',
           book.priceSource ? 'Price source: ' + book.priceSource : ''
-        ].filter(Boolean).join('\\n');
-      }).join('\\n\\n')
+        ].filter(Boolean).join('\n');
+      }).join('\n\n')
     : [
         data.bookTitle || 'Book enquiry',
         data.author ? 'Author: ' + data.author : '',
         data.edition ? 'Edition: ' + data.edition : '',
         data.isbn ? 'ISBN: ' + data.isbn : ''
-      ].filter(Boolean).join('\\n');
+      ].filter(Boolean).join('\n');
 
   const titles = books.map(function(book) {
     return book.title || book.bookTitle || 'Book';
@@ -462,7 +462,7 @@ function sendFacebookNotification_(data) {
     data.priceStatus ? 'Price status: ' + data.priceStatus : '',
     '',
     'Date/Time: ' + new Date().toString()
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
 
   MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
 }
