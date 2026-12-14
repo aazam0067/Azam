@@ -717,6 +717,26 @@ html{scroll-behavior:smooth;}
 }
 </style>
 
+<style id="kg-homepage-structure-refinement">
+/* Compact value proposition directly below the homepage hero. */
+.why-points-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1180px;margin:30px auto 24px;}
+.why-point{min-width:0;padding:22px 19px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:rgba(255,255,255,.025);}
+.why-point-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin-bottom:14px;border:1px solid rgba(255,217,61,.22);border-radius:12px;background:rgba(255,217,61,.08);color:var(--gold);}
+.why-point-icon svg{width:22px;height:22px;}
+.why-point h3{margin:0 0 7px;color:var(--wh);font:700 1rem 'Inter',sans-serif;line-height:1.3;}
+.why-point p{margin:0;color:rgba(255,255,255,.62);font-size:.83rem;line-height:1.55;font-weight:400;}
+.compare-details{max-width:1180px;margin:22px auto 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);}
+.compare-details-summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 3px;cursor:pointer;list-style:none;color:rgba(255,255,255,.72);font-size:.9rem;}
+.compare-details-summary::-webkit-details-marker{display:none;}
+.compare-details-summary strong{color:var(--gold);font-size:.84rem;font-weight:700;white-space:nowrap;}
+.compare-details-summary strong span{display:inline-block;margin-left:5px;font-size:1.1rem;transition:transform .2s;}
+.compare-details[open] .compare-details-summary strong span{transform:rotate(45deg);}
+.compare-details-content{padding:10px 0 24px;}
+.compare-details-content .compare-wrap{margin-top:20px;}
+#about .section-sub{max-width:660px;}
+@media(max-width:900px){.why-points-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.why-points-grid{gap:9px;margin:22px auto 16px;}.why-point{padding:16px 13px;}.why-point-icon{width:36px;height:36px;margin-bottom:10px;}.why-point h3{font-size:.88rem;}.why-point p{font-size:.75rem;}.compare-details-summary{align-items:flex-start;flex-direction:column;gap:6px;}}
+</style>
 </head>
 <body id="top">
 <!-- NAV -->
@@ -847,11 +867,104 @@ html{scroll-behavior:smooth;}
 <span class="marquee-item"><span class="m-dot"></span>Trusted Globally</span>
 </div>
 </div>
-<section class="section" id="services" style="background:#111;">
+<section class="section" id="about" style="background:var(--ink);">
 <div class="reveal">
-<span class="section-tag" data-i18n="services.tag">Which Book Are You Looking For?</span>
-<div class="section-eyebrow v12-eyebrow" data-i18n="services.eyebrow">WHAT WE OFFER</div><h2 class="section-title" data-i18n-html="services.title">Tell Us the Title.<br/>We Source It.</h2>
-<p class="section-sub" data-i18n="services.sub">Whatever kind of book you need, if a digital edition exists anywhere in the world, we will track it down and send it to you — fast and at a fair price.</p>
+<span class="section-tag" data-i18n="about.tag">Why Kitab Guru</span>
+<h2 class="section-title" data-i18n="about.short_title">More choice. Less to pay.</h2>
+<p class="section-sub" data-i18n="about.short_sub">Affordable eBooks, hard-to-find titles and direct human support — without a subscription.</p>
+</div>
+<div class="why-points-grid reveal" aria-label="Why readers choose Kitab Guru">
+  <article class="why-point">
+    <span class="why-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+    <h3>Up to 80% less</h3>
+    <p>Compared with retail prices.</p>
+  </article>
+  <article class="why-point">
+    <span class="why-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+    <h3>No subscription</h3>
+    <p>Pay only for the books you order.</p>
+  </article>
+  <article class="why-point">
+    <span class="why-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h6"/></svg></span>
+    <h3>Hard-to-find titles</h3>
+    <p>Ask us to check books not listed online.</p>
+  </article>
+  <article class="why-point">
+    <span class="why-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.99L3 21l1.99-5.5A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span>
+    <h3>Human support</h3>
+    <p>Reach us on WhatsApp, Messenger or email.</p>
+  </article>
+</div>
+<details class="compare-details reveal" id="compare">
+<summary class="compare-details-summary">
+  <span>Want the full comparison?</span>
+  <strong>See how we stack up <span aria-hidden="true">+</span></strong>
+</summary>
+<div class="compare-details-content">
+<span class="section-tag" data-i18n="compare.tag">The Difference</span>
+<h2 class="section-title" data-i18n="compare.title">How We Stack Up</h2>
+<p class="section-sub" data-i18n="compare.sub">No subscriptions, no waitlists, no overpriced textbooks. Here's how Kitab Guru compares to the usual options.</p>
+</div>
+<div class="compare-wrap reveal">
+<table class="compare-table">
+<tr>
+<th class="feature-label" style="text-align:left;font-family:'Inter',sans-serif;font-weight:600;color:rgba(255,255,255,.4);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;">Feature</th>
+<th class="kg-col">Kitab Guru</th>
+<th>Retail / Bookstore</th>
+<th>Subscription Apps</th>
+<th>Library / Free Sites</th>
+</tr>
+<tr>
+<td class="feature-label">Price per book</td>
+<td class="kg-col">Up to 80% off</td>
+<td>Full retail price</td>
+<td>Monthly fee, forever</td>
+<td>Free, if you find it</td>
+</tr>
+<tr>
+<td class="feature-label">Delivery time</td>
+<td class="kg-col">~10 minutes</td>
+<td>Days (shipping)</td>
+<td>Instant, if available</td>
+<td>Hours of searching</td>
+</tr>
+<tr>
+<td class="feature-label">Hard-to-find &amp; rare titles</td>
+<td class="kg-col"><span class="compare-check">✓</span> We track it down</td>
+<td><span class="compare-cross">×</span> Often out of stock</td>
+<td><span class="compare-cross">×</span> Limited catalog</td>
+<td><span class="compare-cross">×</span> Rarely available</td>
+</tr>
+<tr>
+<td class="feature-label">Any language, any format</td>
+<td class="kg-col"><span class="compare-check">✓</span> PDF, EPUB, MOBI</td>
+<td>Print only, limited editions</td>
+<td>Fixed app format only</td>
+<td>Inconsistent quality</td>
+</tr>
+<tr>
+<td class="feature-label">Real human support</td>
+<td class="kg-col"><span class="compare-check">✓</span> Support via WhatsApp, Facebook &amp; email</td>
+<td>Store hours only</td>
+<td>Chatbot / email tickets</td>
+<td>None</td>
+</tr>
+<tr>
+<td class="feature-label">Commitment</td>
+<td class="kg-col">None — pay per book</td>
+<td>None, but full price</td>
+<td>Monthly auto-renewal</td>
+<td>None, but unreliable</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</section><section class="section" id="services" style="background:#111;">
+<div class="reveal">
+<span class="section-tag" data-i18n="services.section_tag">What We Source</span>
+<div class="section-eyebrow v12-eyebrow" data-i18n="services.section_eyebrow">FICTION · NON-FICTION · TEXTBOOKS</div><h2 class="section-title" data-i18n="services.section_title">Books for every kind of reader.</h2>
+<p class="section-sub" data-i18n="services.section_sub">Fiction, non-fiction and textbooks — plus specialist and hard-to-find titles.</p>
 
 </div>
 <div class="book-category-grid reveal">
@@ -867,9 +980,9 @@ html{scroll-behavior:smooth;}
 </div>
 <div class="category-copy">
 <h3><a href="#contact">Fiction</a></h3>
-<p>Stories, classics and page-turners across literary fiction, thrillers, romance, fantasy and sci-fi. If readers are looking for it, Kitab Guru can source the digital edition.</p>
+<p>From classics and thrillers to romance, fantasy and sci-fi.</p>
 <div class="category-books"><a class="category-book-name" href="#contact">Moby Dick</a><a class="category-book-name" href="#contact">Wuthering Heights</a><a class="category-book-name" href="#contact">Animal Farm</a><a class="category-book-name" href="#contact">The Great Gatsby</a></div>
-<a class="category-cta" href="#contact">Find a fiction title →</a>
+<a class="category-cta" href="#contact">Request fiction →</a>
 </div>
 </article>
 <article class="book-category-card">
@@ -884,9 +997,9 @@ html{scroll-behavior:smooth;}
 </div>
 <div class="category-copy">
 <h3><a href="#contact">Non-Fiction</a></h3>
-<p>Learn, reflect and explore with biographies, memoirs, psychology, history, business, self-development and other knowledge-driven titles.</p>
+<p>Biographies, psychology, history, business and personal development.</p>
 <div class="category-books"><a class="category-book-name" href="#contact">Atomic Habits</a><a class="category-book-name" href="#contact">Sapiens</a><a class="category-book-name" href="#contact">Quiet</a><a class="category-book-name" href="#contact">Becoming</a></div>
-<a class="category-cta" href="#contact">Find a nonfiction title →</a>
+<a class="category-cta" href="#contact">Request non-fiction →</a>
 </div>
 </article>
 <article class="book-category-card">
@@ -901,50 +1014,50 @@ html{scroll-behavior:smooth;}
 </div>
 <div class="category-copy">
 <h3><a href="#contact">Textbooks</a></h3>
-<p>University, professional and academic books across psychology, finance, geography, medicine, law, engineering and more — often at a fraction of retail.</p>
+<p>Academic and professional titles across psychology, finance, medicine, law, engineering and more.</p>
 <div class="category-books"><span class="category-book-name">Psychology in Action</span><span class="category-book-name">Personal Finance</span><span class="category-book-name">Human Geography</span></div>
-<a class="category-cta" href="#contact">Find a textbook →</a>
+<a class="category-cta" href="#contact">Request a textbook →</a>
 </div>
 </article>
 </div>
-<p class="category-note">Cover examples are shown to make the categories immediately understandable. Specific editions and availability vary; send us the exact title and edition you need.</p>
+<p class="category-note">Examples shown; editions and availability vary. Send us the exact title and edition.</p>
 <div class="services-grid reveal">
 <div class="svc">
 <div class="svc-visual"><img alt="Professional medical reference books" loading="lazy" src="https://1.bp.blogspot.com/-4s1aOtggEzA/YSQ4xhwv-xI/AAAAAAAAAhA/pThnwJFEmJgstXvtN8YxLaaQRbStjz7PgCNcBGAsYHQ/w1200-h630-p-k-no-nu/EmbeddedImage.jpg"/><span class="image-caption">Professional &amp; Reference</span></div><div class="svc-inner"><div class="svc-icon">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
 </div>
 <h3>Professional &amp; Reference</h3>
-<p>Medical, legal, engineering, finance, accounting — specialist titles that cost a fortune on mainstream platforms. We find them at prices that make sense.</p>
+<p>Specialist reference titles for professional study and work.</p>
 </div></div>
 <div class="svc">
 <div class="svc-visual"><img alt="Multilingual language-learning books" loading="lazy" src="https://static-01.daraz.com.np/p/bc146f091c690935afa2fbfa5dd4d7b5.jpg"/><span class="image-caption">Any Language</span></div><div class="svc-inner"><div class="svc-icon">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
 </div>
 <h3>Any Language</h3>
-<p>English, Arabic, French, Spanish, Hindi, Urdu, and many more. We source original-language editions and translated versions — wherever you are in the world.</p>
+<p>Original-language and translated editions in English, Arabic, French, Spanish, Hindi, Urdu and more.</p>
 </div></div>
 <div class="svc">
 <div class="svc-visual"><img alt="A deep library of books" loading="lazy" src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1200"/><span class="image-caption">Rare &amp; Hard-to-Find</span></div><div class="svc-inner"><div class="svc-icon">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
 </div>
 <h3>Rare &amp; Hard-to-Find</h3>
-<p>Out-of-print titles, niche academic papers, obscure editions. If it has ever existed in digital form, we have a very good chance of finding it.</p>
+<p>Out-of-print, niche and uncommon titles. Ask us to check availability.</p>
 </div></div>
 <div class="svc">
 <div class="svc-visual"><img alt="Digital-ready professional ebooks" loading="lazy" src="https://w0.peakpx.com/wallpaper/628/51/HD-wallpaper-laptop-book-aesthetics.jpg"/><span class="image-caption">Any Format, Any Device</span></div><div class="svc-inner"><div class="svc-icon">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
 </div>
 <h3>Any Format, Any Device</h3>
-<p>PDF, EPUB, MOBI — you choose. We deliver in the format that works best for your Kindle, iPad, desktop, or any other e-reader.</p>
+<p>PDF, EPUB or MOBI for Kindle, tablets, phones and computers.</p>
 </div></div>
 </div>
 <div class="svc-cta-strip reveal">
 <div class="svc-cta-text">
-<strong>Not sure if we can find your book?</strong>
-<span>Send us the title on WhatsApp, Facebook, or email, and we will check for you right away.</span>
+<strong>Have a specific title in mind?</strong>
+<span>Send us the title and edition. We'll check availability and pricing.</span>
 </div>
 <a class="btn-gold-sm" href="#contact">
-      Reach out on your preferred channel →
+      Request a book →
     </a>
 </div>
 </section><section class="section genre-explorer" id="book-wall" style="background:#0d0d0d;">
@@ -952,9 +1065,9 @@ html{scroll-behavior:smooth;}
 <div>
 <span class="section-tag" data-i18n="genres.tag">Explore</span>
 <h2 class="section-title" data-i18n="genres.title">Explore by genre.</h2>
-<p class="section-sub" data-i18n="genres.sub">A glimpse of the shelves we can source. If your genre or title is not shown, send it to us anyway.</p>
+<p class="section-sub" data-i18n="genres.sub_compact">Browse sample covers across popular genres.</p>
 </div>
-<a class="genre-head-cta" href="#contact">Have a specific title? →</a>
+<a class="genre-head-cta" href="#contact">Can't find yours? →</a>
 </div>
 <div class="genre-grid reveal">
 <a class="genre-card" data-genre="Adventure" href="#contact"><div class="genre-cover-wrap"><img alt="The Wager cover — Adventure" class="genre-cover" data-isbn="9780385534277" decoding="async" src="https://covers.openlibrary.org/b/id/13245246-L.jpg"/><img alt="Endurance cover — Adventure" class="genre-cover" data-isbn="9781524731595" decoding="async" src="https://covers.openlibrary.org/b/id/8203047-L.jpg"/><img alt="West with Giraffes cover — Adventure" class="genre-cover" data-isbn="9781713551126" decoding="async" src="https://covers.openlibrary.org/b/id/10535390-L.jpg"/><img alt="Into the Raging Sea cover — Adventure" class="genre-cover" data-isbn="9780008302474" decoding="async" src="https://covers.openlibrary.org/b/id/8797727-L.jpg"/><img alt="The Impossible First cover — Adventure" class="genre-cover" data-isbn="9781982133115" decoding="async" src="https://covers.openlibrary.org/b/id/9280627-L.jpg"/><img alt="Skyward cover — Adventure" class="genre-cover" data-isbn="9782253106906" decoding="async" src="https://covers.openlibrary.org/b/id/14658323-L.jpg"/></div><div class="genre-card-body"><span>Adventure</span><small>Ask us for titles →</small></div></a>
@@ -1073,176 +1186,11 @@ html{scroll-behavior:smooth;}
   .kgquiz-expert-cta-btn{width:100%;padding:14px 20px;}
 }
 </style>
-<section class="section kgquiz-section" id="book-quiz" style="background:#0d0d0d;">
-<div class="reveal kgquiz-head">
-<span class="section-tag" data-i18n="quiz.tag">Not Sure What To Read?</span>
-<h2 class="section-title" data-i18n="quiz.title">Find Your Next Book.</h2>
-<p class="section-sub" data-i18n="quiz.sub">Answer a few quick questions and we'll match you with books based on what you're actually looking for right now.</p>
-</div>
-
-<div class="kgquiz-intro-card reveal" id="kgquiz-intro">
-<p data-i18n="quiz.intro_text">Takes about 2 minutes — roughly 15 quick questions, tailored as you go. You can go back and change any answer at any time.</p>
-<button class="btn-gold kgquiz-start-btn" data-i18n="quiz.start_btn" id="kgquiz-start-btn" type="button">Start the Quiz →</button>
-</div>
-
-<div class="kgquiz-card kgquiz-hidden" id="kgquiz-question-card">
-<div class="kgquiz-progress-row">
-<span class="kgquiz-progress-label" id="kgquiz-progress-label">Question 1 of 15</span>
-<div class="kgquiz-progress-track"><div class="kgquiz-progress-fill" id="kgquiz-progress-fill" style="width:0%;"></div></div>
-</div>
-<div class="kgquiz-question" id="kgquiz-question-text"></div>
-<div class="kgquiz-question-hint" id="kgquiz-question-hint"></div>
-<div class="kgquiz-options" id="kgquiz-options"></div>
-<div class="kgquiz-nav-row">
-<button class="kgquiz-back-btn" data-i18n="quiz.back_btn" disabled="" id="kgquiz-back-btn" type="button">← Back</button>
-<button class="kgquiz-next-btn" data-i18n="quiz.next_btn" disabled="" id="kgquiz-next-btn" type="button">Next →</button>
-</div>
-</div>
-
-<div class="kgquiz-hidden" id="kgquiz-results"></div>
-</section>
-<style id="kgcalc-styles">
-.kgcalc-section{max-width:1180px;margin:0 auto;padding:80px 5vw;}
-.kgcalc-head{max-width:640px;}
-.kgcalc-card{max-width:640px;margin-top:44px;background:#151515;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;box-shadow:0 10px 28px rgba(0,0,0,.25);}
-.kgcalc-field{margin-bottom:22px;}
-.kgcalc-field:last-of-type{margin-bottom:0;}
-.kgcalc-hidden{display:none!important;}
-.kgcalc-label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
-.kgcalc-select,.kgcalc-input{width:100%;background:#0d0d0d;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 16px;font-size:.95rem;color:var(--wh);font-family:'Inter',sans-serif;transition:border-color .2s;}
-.kgcalc-select:focus,.kgcalc-input:focus{outline:none;border-color:var(--gold);}
-.kgcalc-input:disabled{opacity:.5;cursor:not-allowed;}
-.kgcalc-country-lock-note{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6;margin:10px 0 0;}
-.kgcalc-inline-link-btn{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:inherit;font-family:'Inter',sans-serif;}
-select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FFD93D' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
-.kgcalc-search-row{display:flex;gap:10px;}
-.kgcalc-search-row .kgcalc-input{flex:1;}
-.kgcalc-search-row .btn-gold-sm{border:0;cursor:pointer;flex-shrink:0;}
-.kgcalc-results{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;}
-.kgcalc-country-combo{position:relative;}
-.kgcalc-country-results{position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;z-index:20;background:#151515;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.4);max-height:280px;}
-.kgcalc-country-result{padding:11px 12px;}
-.kgcalc-country-caption{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:6px 10px 8px;}
-.kgcalc-result{display:flex;align-items:center;gap:15px;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .2s,background .2s;text-align:left;width:100%;color:var(--wh);font-family:'Inter',sans-serif;font-size:.9rem;}
-.kgcalc-result:hover,.kgcalc-result:focus-visible{border-color:rgba(255,217,61,.4);background:rgba(255,217,61,.05);}
-.kgcalc-result-cover{width:54px;height:78px;object-fit:cover;border-radius:5px;background:#222;flex-shrink:0;box-shadow:0 5px 13px rgba(0,0,0,.35);}
-.kgcalc-result-text{min-width:0;}
-.kgcalc-result-title{font-size:.88rem;font-weight:600;color:var(--wh);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.kgcalc-result-author{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.kgcalc-status{font-size:.88rem;color:rgba(255,255,255,.6);margin:18px 0 0;min-height:0;}
-.kgcalc-status.kgcalc-status-error{color:#ff8a80;}
-.kgcalc-status:empty{display:none;}
-.kgcalc-auto-lookup-banner{display:flex;align-items:center;gap:12px;background:rgba(255,217,61,.08);border:1.5px solid rgba(255,217,61,.3);border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.92rem;font-weight:600;color:var(--gold);}
-.kgcalc-auto-lookup-spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,217,61,.25);border-top-color:var(--gold);flex-shrink:0;animation:kgcalc-spin .8s linear infinite;}
-@keyframes kgcalc-spin{to{transform:rotate(360deg);}}
-.kgcalc-search-wrap-locked{opacity:.4;pointer-events:none;}
-.kgcalc-disclaimer{font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.6;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);}
-
-.kgcalc-price-card{margin-top:8px;}
-.kgcalc-book-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;}
-.kgcalc-book-cover{width:100px;height:150px;object-fit:cover;border-radius:7px;background:#222;flex-shrink:0;box-shadow:0 8px 22px rgba(0,0,0,.4);}
-.kgcalc-book-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--wh);line-height:1.3;}
-.kgcalc-book-author{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:4px;}
-.kgcalc-book-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.kgcalc-pill{display:inline-flex;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.7);background:rgba(255,255,255,.06);border-radius:50px;padding:4px 11px;}
-.kgcalc-edition-price-pill{margin-left:auto;flex-shrink:0;color:var(--gold);background:rgba(255,217,61,.1);}
-.kgcalc-price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
-.kgcalc-price-box{background:#0d0d0d;padding:18px 16px;text-align:center;}
-.kgcalc-price-box.kgcalc-kg{background:rgba(255,217,61,.06);}
-.kgcalc-price-box-label{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;}
-.kgcalc-price-box-value{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--wh);}
-.kgcalc-price-box.kgcalc-kg .kgcalc-price-box-value{color:var(--gold);}
-.kgcalc-price-box-strike{text-decoration:line-through;opacity:.5;font-size:.95rem;}
-.kgcalc-savings{text-align:center;margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.75);}
-.kgcalc-notfound-msg{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;margin:18px 0 22px;text-align:center;}
-.kgcalc-savings b{color:var(--gold);}
-.kgcalc-source-note{text-align:center;font-size:.72rem;color:rgba(255,255,255,.4);margin-top:8px;}
-.kgcalc-source-link{color:var(--gold);text-decoration:underline;}
-.kgcalc-mini-note{text-align:center;font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.6;margin:10px 0 0;}
-.kgcalc-mini-note a{color:var(--gold);text-decoration:underline;}
-.kgcalc-offedition-note{font-size:.82rem;line-height:1.6;color:rgba(255,255,255,.8);background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.25);border-radius:12px;padding:12px 16px;margin:0 0 18px;}
-.kgcalc-offedition-note b{color:var(--gold);}
-.kgcalc-offedition-note a{color:var(--gold);text-decoration:underline;}
-
-.kgcalc-quote-btn-row{margin-top:22px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
-.kgcalc-search-again{background:none;border:0;color:rgba(255,255,255,.5);font-size:.82rem;text-decoration:underline;cursor:pointer;margin-top:16px;display:block;text-align:center;width:100%;font-family:'Inter',sans-serif;}
-.kgcalc-search-again:hover{color:var(--wh);}
-.kgcalc-add-cart-btn{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:var(--wh);border-radius:50px;padding:13px 24px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s;}
-.kgcalc-add-cart-btn:hover{border-color:rgba(255,217,61,.4);}
-
-.kgcalc-quote-box{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);text-align:center;}
-.kgcalc-request-heading{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--wh);margin:0 0 10px;}
-.kgcalc-request-intro{max-width:620px;margin:0 auto 16px;color:rgba(255,255,255,.72);font-size:.88rem;line-height:1.65;}
-.kgcalc-request-notice{display:flex;align-items:flex-start;gap:11px;margin:0 auto 20px;padding:14px 16px;border:1px solid rgba(255,217,61,.3);border-radius:12px;background:rgba(255,217,61,.07);color:rgba(255,255,255,.78);font-size:.8rem;line-height:1.55;text-align:left;}
-.kgcalc-request-notice::before{content:'i';display:grid;place-items:center;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;font-style:normal;}
-.kgcalc-channel-help{font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.5);margin:0 0 16px;}
-.kgcalc-channel-help strong{color:var(--gold);font-weight:600;}
-.kgcalc-quote-id{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:.02em;}
-.kgcalc-quote-hint{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:20px;}
-.kgcalc-contact-title{font-size:.95rem;font-weight:600;color:var(--wh);margin-bottom:14px;}
-.kgcalc-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-.kgcalc-contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--wh);font-size:.85rem;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s;font-family:'Inter',sans-serif;}
-.kgcalc-contact-icon{display:block;width:22px;height:22px;flex:0 0 22px;}
-.kgcalc-contact-btn:hover{border-color:rgba(255,217,61,.4);transform:translateY(-2px);}
-.kgcalc-toast{margin-top:14px;font-size:.8rem;color:var(--gold);min-height:0;}
-.kgcalc-toast:empty{display:none;}
-
-.kgcalc-cart{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);}
-.kgcalc-cart-head{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--wh);margin-bottom:16px;}
-.kgcalc-cart-selectbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:.78rem;color:rgba(255,255,255,.68);}
-.kgcalc-select-all{display:inline-flex;align-items:center;gap:8px;color:var(--wh);font-weight:600;cursor:pointer;}
-.kgcalc-book-select{width:19px;height:19px;accent-color:var(--gold);cursor:pointer;flex:0 0 auto;}
-.kgcalc-cart-item.is-unselected{opacity:.5;background:rgba(255,255,255,.01);}
-.kgcalc-cart-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px;}
-.kgcalc-cart-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02);}
-.kgcalc-cart-item-cover{width:34px;height:50px;object-fit:cover;border-radius:4px;flex-shrink:0;background:#0d0d0d;border:1px solid rgba(255,255,255,.08);}
-.kgcalc-cart-item-text{flex:1;min-width:0;}
-.kgcalc-cart-item-title{font-size:.88rem;font-weight:600;color:var(--wh);}
-.kgcalc-cart-item-author{font-size:.76rem;color:rgba(255,255,255,.5);margin-top:2px;}
-.kgcalc-cart-item-price{font-size:.85rem;font-weight:600;color:var(--gold);text-align:right;flex-shrink:0;}
-.kgcalc-cart-item-retail{font-weight:400;color:rgba(255,255,255,.4);font-size:.72rem;display:block;}
-.kgcalc-cart-item-unconfirmed{color:rgba(255,255,255,.55);font-weight:500;font-size:.76rem;font-style:italic;text-align:right;display:block;max-width:160px;}
-.kgcalc-cart-remove{background:none;border:0;color:rgba(255,255,255,.35);cursor:pointer;font-size:1rem;padding:2px 4px;flex-shrink:0;line-height:1;}
-.kgcalc-cart-remove:hover{color:#ff8a80;}
-.kgcalc-cart-totals{display:flex;justify-content:space-between;gap:16px;padding:16px;background:rgba(255,217,61,.06);border-radius:12px;margin-bottom:14px;}
-.kgcalc-cart-totals div{display:flex;flex-direction:column;gap:4px;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.5);}
-.kgcalc-cart-totals b{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gold);letter-spacing:0;text-transform:none;}
-.kgcalc-cart-note{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6;margin:0 0 18px;}
-.kgcalc-cart-finish-btn{width:100%;border:0;cursor:pointer;}
-.kgcalc-cart-finish-btn:disabled{opacity:.42;cursor:not-allowed;}
-.kgcalc-selection-help{margin:0 0 12px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.58);}
-
-@media(max-width:600px){
-.kgcalc-section{padding:60px 5vw;}
-.kgcalc-card{padding:24px 20px;}
-.kgcalc-price-grid{grid-template-columns:1fr;}
-.kgcalc-contact-grid{grid-template-columns:1fr;}
-.kgcalc-book-row{gap:14px;}
-.kgcalc-book-cover{width:84px;height:126px;}
-.kgcalc-result{gap:12px;padding:11px 12px;}
-.kgcalc-result-cover{width:46px;height:68px;}
-.kgcalc-book-title{font-size:1.05rem;}
-.kgcalc-cart-totals{flex-direction:column;gap:12px;}
-.kgcalc-cart-item{display:grid;grid-template-columns:20px 42px minmax(0,1fr) 22px;grid-template-rows:auto auto;align-items:center;column-gap:9px;row-gap:5px;padding:12px 10px;}
-.kgcalc-cart-item .kgcalc-book-select{grid-column:1;grid-row:1/3;align-self:center;}
-.kgcalc-cart-item-cover{grid-column:2;grid-row:1/3;width:42px;height:62px;}
-.kgcalc-cart-item-text{grid-column:3;grid-row:1;align-self:end;width:100%;}
-.kgcalc-cart-item-title{line-height:1.3;overflow-wrap:anywhere;}
-.kgcalc-cart-item-price{grid-column:3/5;grid-row:2;align-self:start;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;min-width:0;font-size:.82rem;}
-.kgcalc-cart-item-retail{display:inline;font-size:.68rem;white-space:normal;}
-.kgcalc-cart-item-unconfirmed{text-align:left;max-width:none;}
-.kgcalc-cart-remove{grid-column:4;grid-row:1;align-self:start;justify-self:end;}
-.kgcalc-selection-help{line-height:1.45;margin:0 0 14px;}
-.kgcalc-cart #kgcalc-cart-share-link,.kgcalc-cart .kgcalc-cart-finish-btn{display:flex;width:calc(100% - 46px);margin-left:0;margin-right:46px;box-sizing:border-box;min-height:48px;}
-.kgcalc-cart .kgcalc-cart-finish-btn{margin-top:10px;align-items:center;justify-content:center;padding-left:12px;padding-right:12px;line-height:1.25;}
-}
-</style>
-<!-- BOOK PRICE CALCULATOR -->
 <section class="section reviews-section" id="reviews">
 <div class="reveal">
 <span class="section-tag" data-i18n="reviews.tag">Social Proof</span>
 <h2 class="section-title" data-i18n-html="reviews.title">What Our Global<br/>Readers Say</h2>
-<p class="section-sub" data-i18n="reviews.sub">Real reviews from readers worldwide — sorted newest to oldest. Showing Google &amp; Facebook together.</p>
+<p class="section-sub" data-i18n="reviews.sub_compact">Feedback from readers across our global community.</p>
 <div class="rev-summary-bar">
 <span class="rev-summary-item"><svg height="14" viewbox="0 0 48 48" width="14"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" fill="#4285F4"></path><path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>  29 Google Reviews</span>
 <span class="rev-summary-sep">·</span>
@@ -1844,76 +1792,12 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
       </a>
 </div>
 </div>
-</section><section class="section" id="about" style="background:var(--ink);">
-<div class="reveal">
-<span class="section-tag" data-i18n="about.tag">Why Kitab Guru</span>
-<h2 class="section-title" data-i18n-html="about.title">The World's Most Accessible<br/>Ebook Service</h2>
-<p class="section-sub" data-i18n="about.sub">Most people give up finding a book because it's overpriced, unavailable, or locked behind a subscription. We fix all three.</p>
-</div>
-<div class="reveal" id="compare" style="margin-top:24px;">
-<span class="section-tag" data-i18n="compare.tag">The Difference</span>
-<h2 class="section-title" data-i18n="compare.title">How We Stack Up</h2>
-<p class="section-sub" data-i18n="compare.sub">No subscriptions, no waitlists, no overpriced textbooks. Here's how Kitab Guru compares to the usual options.</p>
-</div>
-<div class="compare-wrap reveal">
-<table class="compare-table">
-<tr>
-<th class="feature-label" style="text-align:left;font-family:'Inter',sans-serif;font-weight:600;color:rgba(255,255,255,.4);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;">Feature</th>
-<th class="kg-col">Kitab Guru</th>
-<th>Retail / Bookstore</th>
-<th>Subscription Apps</th>
-<th>Library / Free Sites</th>
-</tr>
-<tr>
-<td class="feature-label">Price per book</td>
-<td class="kg-col">Up to 80% off</td>
-<td>Full retail price</td>
-<td>Monthly fee, forever</td>
-<td>Free, if you find it</td>
-</tr>
-<tr>
-<td class="feature-label">Delivery time</td>
-<td class="kg-col">~10 minutes</td>
-<td>Days (shipping)</td>
-<td>Instant, if available</td>
-<td>Hours of searching</td>
-</tr>
-<tr>
-<td class="feature-label">Hard-to-find &amp; rare titles</td>
-<td class="kg-col"><span class="compare-check">✓</span> We track it down</td>
-<td><span class="compare-cross">×</span> Often out of stock</td>
-<td><span class="compare-cross">×</span> Limited catalog</td>
-<td><span class="compare-cross">×</span> Rarely available</td>
-</tr>
-<tr>
-<td class="feature-label">Any language, any format</td>
-<td class="kg-col"><span class="compare-check">✓</span> PDF, EPUB, MOBI</td>
-<td>Print only, limited editions</td>
-<td>Fixed app format only</td>
-<td>Inconsistent quality</td>
-</tr>
-<tr>
-<td class="feature-label">Real human support</td>
-<td class="kg-col"><span class="compare-check">✓</span> Support via WhatsApp, Facebook &amp; email</td>
-<td>Store hours only</td>
-<td>Chatbot / email tickets</td>
-<td>None</td>
-</tr>
-<tr>
-<td class="feature-label">Commitment</td>
-<td class="kg-col">None — pay per book</td>
-<td>None, but full price</td>
-<td>Monthly auto-renewal</td>
-<td>None, but unreliable</td>
-</tr>
-</table>
-</div>
 </section><section class="section process-section" id="how">
 <div class="reveal process-head">
 <div>
 <span class="section-tag" data-i18n="process.tag">Simple process</span>
 <h2 class="section-title" data-i18n="process.title">Find it. Pay. Read.</h2>
-<p class="section-sub" data-i18n="process.sub">Four simple steps from the title you want to the ebook in your inbox.</p>
+<p class="section-sub" data-i18n="process.sub_compact">Four simple steps from request to delivery.</p>
 </div>
 <div class="process-promise"><strong>~10 min</strong><span>typical delivery</span></div>
 </div>
@@ -1924,11 +1808,11 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 </div>
 <div class="process-card">
 <div class="process-image"><img alt="Get your quote" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1200';" src="https://images.unsplash.com/photo-1600904290455-241ce18f78bb?fm=jpg&amp;q=90&amp;w=1200"/><span class="process-num">02</span></div>
-<div class="process-copy"><h4>Get your quote</h4><p>We check availability and send the price — up to 80% below retail.</p><a href="#contact">Continue →</a></div>
+<div class="process-copy"><h4>Get your quote</h4><p>We confirm availability and your price upfront.</p><a href="#contact">Continue →</a></div>
 </div>
 <div class="process-card">
 <div class="process-image"><img alt="Pay your way" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1200';" src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1200"/><span class="process-num">03</span></div>
-<div class="process-copy"><h4>Pay your way</h4><p>Pay by UPI, PayPal or card. No subscription is required.</p><a href="#contact">Continue →</a></div>
+<div class="process-copy"><h4>Pay your way</h4><p>Pay by UPI, PayPal or card.</p><a href="#contact">Continue →</a></div>
 </div>
 <div class="process-card">
 <div class="process-image"><img alt="Open your inbox" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1200';" src="https://images.unsplash.com/photo-1535905313417-483b22cb9d03?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=88&amp;w=1200"/><span class="process-num">04</span></div>
@@ -1936,7 +1820,172 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 </div>
 </div>
 <div class="process-bottom reveal"><a class="btn-dark" href="#contact">Send us your title →</a></div>
-</section><section class="section" id="faq" style="background:var(--ink2);">
+</section><section class="section kgquiz-section" id="book-quiz" style="background:#0d0d0d;">
+<div class="reveal kgquiz-head">
+<span class="section-tag" data-i18n="quiz.tag">Not Sure What To Read?</span>
+<h2 class="section-title" data-i18n="quiz.title">Find Your Next Book.</h2>
+<p class="section-sub" data-i18n="quiz.sub_compact">Answer a few quick questions to get book recommendations.</p>
+</div>
+
+<div class="kgquiz-intro-card reveal" id="kgquiz-intro">
+<p data-i18n="quiz.intro_text">Takes about 2 minutes — roughly 15 quick questions, tailored as you go. You can go back and change any answer at any time.</p>
+<button class="btn-gold kgquiz-start-btn" data-i18n="quiz.start_btn" id="kgquiz-start-btn" type="button">Start the Quiz →</button>
+</div>
+
+<div class="kgquiz-card kgquiz-hidden" id="kgquiz-question-card">
+<div class="kgquiz-progress-row">
+<span class="kgquiz-progress-label" id="kgquiz-progress-label">Question 1 of 15</span>
+<div class="kgquiz-progress-track"><div class="kgquiz-progress-fill" id="kgquiz-progress-fill" style="width:0%;"></div></div>
+</div>
+<div class="kgquiz-question" id="kgquiz-question-text"></div>
+<div class="kgquiz-question-hint" id="kgquiz-question-hint"></div>
+<div class="kgquiz-options" id="kgquiz-options"></div>
+<div class="kgquiz-nav-row">
+<button class="kgquiz-back-btn" data-i18n="quiz.back_btn" disabled="" id="kgquiz-back-btn" type="button">← Back</button>
+<button class="kgquiz-next-btn" data-i18n="quiz.next_btn" disabled="" id="kgquiz-next-btn" type="button">Next →</button>
+</div>
+</div>
+
+<div class="kgquiz-hidden" id="kgquiz-results"></div>
+</section>
+<style id="kgcalc-styles">
+.kgcalc-section{max-width:1180px;margin:0 auto;padding:80px 5vw;}
+.kgcalc-head{max-width:640px;}
+.kgcalc-card{max-width:640px;margin-top:44px;background:#151515;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;box-shadow:0 10px 28px rgba(0,0,0,.25);}
+.kgcalc-field{margin-bottom:22px;}
+.kgcalc-field:last-of-type{margin-bottom:0;}
+.kgcalc-hidden{display:none!important;}
+.kgcalc-label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.kgcalc-select,.kgcalc-input{width:100%;background:#0d0d0d;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 16px;font-size:.95rem;color:var(--wh);font-family:'Inter',sans-serif;transition:border-color .2s;}
+.kgcalc-select:focus,.kgcalc-input:focus{outline:none;border-color:var(--gold);}
+.kgcalc-input:disabled{opacity:.5;cursor:not-allowed;}
+.kgcalc-country-lock-note{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6;margin:10px 0 0;}
+.kgcalc-inline-link-btn{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:inherit;font-family:'Inter',sans-serif;}
+select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FFD93D' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+.kgcalc-search-row{display:flex;gap:10px;}
+.kgcalc-search-row .kgcalc-input{flex:1;}
+.kgcalc-search-row .btn-gold-sm{border:0;cursor:pointer;flex-shrink:0;}
+.kgcalc-results{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;}
+.kgcalc-country-combo{position:relative;}
+.kgcalc-country-results{position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;z-index:20;background:#151515;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.4);max-height:280px;}
+.kgcalc-country-result{padding:11px 12px;}
+.kgcalc-country-caption{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:6px 10px 8px;}
+.kgcalc-result{display:flex;align-items:center;gap:15px;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .2s,background .2s;text-align:left;width:100%;color:var(--wh);font-family:'Inter',sans-serif;font-size:.9rem;}
+.kgcalc-result:hover,.kgcalc-result:focus-visible{border-color:rgba(255,217,61,.4);background:rgba(255,217,61,.05);}
+.kgcalc-result-cover{width:54px;height:78px;object-fit:cover;border-radius:5px;background:#222;flex-shrink:0;box-shadow:0 5px 13px rgba(0,0,0,.35);}
+.kgcalc-result-text{min-width:0;}
+.kgcalc-result-title{font-size:.88rem;font-weight:600;color:var(--wh);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kgcalc-result-author{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kgcalc-status{font-size:.88rem;color:rgba(255,255,255,.6);margin:18px 0 0;min-height:0;}
+.kgcalc-status.kgcalc-status-error{color:#ff8a80;}
+.kgcalc-status:empty{display:none;}
+.kgcalc-auto-lookup-banner{display:flex;align-items:center;gap:12px;background:rgba(255,217,61,.08);border:1.5px solid rgba(255,217,61,.3);border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.92rem;font-weight:600;color:var(--gold);}
+.kgcalc-auto-lookup-spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,217,61,.25);border-top-color:var(--gold);flex-shrink:0;animation:kgcalc-spin .8s linear infinite;}
+@keyframes kgcalc-spin{to{transform:rotate(360deg);}}
+.kgcalc-search-wrap-locked{opacity:.4;pointer-events:none;}
+.kgcalc-disclaimer{font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.6;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);}
+
+.kgcalc-price-card{margin-top:8px;}
+.kgcalc-book-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;}
+.kgcalc-book-cover{width:100px;height:150px;object-fit:cover;border-radius:7px;background:#222;flex-shrink:0;box-shadow:0 8px 22px rgba(0,0,0,.4);}
+.kgcalc-book-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--wh);line-height:1.3;}
+.kgcalc-book-author{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:4px;}
+.kgcalc-book-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.kgcalc-pill{display:inline-flex;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.7);background:rgba(255,255,255,.06);border-radius:50px;padding:4px 11px;}
+.kgcalc-edition-price-pill{margin-left:auto;flex-shrink:0;color:var(--gold);background:rgba(255,217,61,.1);}
+.kgcalc-price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+.kgcalc-price-box{background:#0d0d0d;padding:18px 16px;text-align:center;}
+.kgcalc-price-box.kgcalc-kg{background:rgba(255,217,61,.06);}
+.kgcalc-price-box-label{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;}
+.kgcalc-price-box-value{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--wh);}
+.kgcalc-price-box.kgcalc-kg .kgcalc-price-box-value{color:var(--gold);}
+.kgcalc-price-box-strike{text-decoration:line-through;opacity:.5;font-size:.95rem;}
+.kgcalc-savings{text-align:center;margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.75);}
+.kgcalc-notfound-msg{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;margin:18px 0 22px;text-align:center;}
+.kgcalc-savings b{color:var(--gold);}
+.kgcalc-source-note{text-align:center;font-size:.72rem;color:rgba(255,255,255,.4);margin-top:8px;}
+.kgcalc-source-link{color:var(--gold);text-decoration:underline;}
+.kgcalc-mini-note{text-align:center;font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.6;margin:10px 0 0;}
+.kgcalc-mini-note a{color:var(--gold);text-decoration:underline;}
+.kgcalc-offedition-note{font-size:.82rem;line-height:1.6;color:rgba(255,255,255,.8);background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.25);border-radius:12px;padding:12px 16px;margin:0 0 18px;}
+.kgcalc-offedition-note b{color:var(--gold);}
+.kgcalc-offedition-note a{color:var(--gold);text-decoration:underline;}
+
+.kgcalc-quote-btn-row{margin-top:22px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.kgcalc-search-again{background:none;border:0;color:rgba(255,255,255,.5);font-size:.82rem;text-decoration:underline;cursor:pointer;margin-top:16px;display:block;text-align:center;width:100%;font-family:'Inter',sans-serif;}
+.kgcalc-search-again:hover{color:var(--wh);}
+.kgcalc-add-cart-btn{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:var(--wh);border-radius:50px;padding:13px 24px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s;}
+.kgcalc-add-cart-btn:hover{border-color:rgba(255,217,61,.4);}
+
+.kgcalc-quote-box{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);text-align:center;}
+.kgcalc-request-heading{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--wh);margin:0 0 10px;}
+.kgcalc-request-intro{max-width:620px;margin:0 auto 16px;color:rgba(255,255,255,.72);font-size:.88rem;line-height:1.65;}
+.kgcalc-request-notice{display:flex;align-items:flex-start;gap:11px;margin:0 auto 20px;padding:14px 16px;border:1px solid rgba(255,217,61,.3);border-radius:12px;background:rgba(255,217,61,.07);color:rgba(255,255,255,.78);font-size:.8rem;line-height:1.55;text-align:left;}
+.kgcalc-request-notice::before{content:'i';display:grid;place-items:center;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;font-style:normal;}
+.kgcalc-channel-help{font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.5);margin:0 0 16px;}
+.kgcalc-channel-help strong{color:var(--gold);font-weight:600;}
+.kgcalc-quote-id{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:.02em;}
+.kgcalc-quote-hint{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:20px;}
+.kgcalc-contact-title{font-size:.95rem;font-weight:600;color:var(--wh);margin-bottom:14px;}
+.kgcalc-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.kgcalc-contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--wh);font-size:.85rem;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s;font-family:'Inter',sans-serif;}
+.kgcalc-contact-icon{display:block;width:22px;height:22px;flex:0 0 22px;}
+.kgcalc-contact-btn:hover{border-color:rgba(255,217,61,.4);transform:translateY(-2px);}
+.kgcalc-toast{margin-top:14px;font-size:.8rem;color:var(--gold);min-height:0;}
+.kgcalc-toast:empty{display:none;}
+
+.kgcalc-cart{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);}
+.kgcalc-cart-head{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--wh);margin-bottom:16px;}
+.kgcalc-cart-selectbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:.78rem;color:rgba(255,255,255,.68);}
+.kgcalc-select-all{display:inline-flex;align-items:center;gap:8px;color:var(--wh);font-weight:600;cursor:pointer;}
+.kgcalc-book-select{width:19px;height:19px;accent-color:var(--gold);cursor:pointer;flex:0 0 auto;}
+.kgcalc-cart-item.is-unselected{opacity:.5;background:rgba(255,255,255,.01);}
+.kgcalc-cart-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px;}
+.kgcalc-cart-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02);}
+.kgcalc-cart-item-cover{width:34px;height:50px;object-fit:cover;border-radius:4px;flex-shrink:0;background:#0d0d0d;border:1px solid rgba(255,255,255,.08);}
+.kgcalc-cart-item-text{flex:1;min-width:0;}
+.kgcalc-cart-item-title{font-size:.88rem;font-weight:600;color:var(--wh);}
+.kgcalc-cart-item-author{font-size:.76rem;color:rgba(255,255,255,.5);margin-top:2px;}
+.kgcalc-cart-item-price{font-size:.85rem;font-weight:600;color:var(--gold);text-align:right;flex-shrink:0;}
+.kgcalc-cart-item-retail{font-weight:400;color:rgba(255,255,255,.4);font-size:.72rem;display:block;}
+.kgcalc-cart-item-unconfirmed{color:rgba(255,255,255,.55);font-weight:500;font-size:.76rem;font-style:italic;text-align:right;display:block;max-width:160px;}
+.kgcalc-cart-remove{background:none;border:0;color:rgba(255,255,255,.35);cursor:pointer;font-size:1rem;padding:2px 4px;flex-shrink:0;line-height:1;}
+.kgcalc-cart-remove:hover{color:#ff8a80;}
+.kgcalc-cart-totals{display:flex;justify-content:space-between;gap:16px;padding:16px;background:rgba(255,217,61,.06);border-radius:12px;margin-bottom:14px;}
+.kgcalc-cart-totals div{display:flex;flex-direction:column;gap:4px;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.kgcalc-cart-totals b{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gold);letter-spacing:0;text-transform:none;}
+.kgcalc-cart-note{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6;margin:0 0 18px;}
+.kgcalc-cart-finish-btn{width:100%;border:0;cursor:pointer;}
+.kgcalc-cart-finish-btn:disabled{opacity:.42;cursor:not-allowed;}
+.kgcalc-selection-help{margin:0 0 12px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.58);}
+
+@media(max-width:600px){
+.kgcalc-section{padding:60px 5vw;}
+.kgcalc-card{padding:24px 20px;}
+.kgcalc-price-grid{grid-template-columns:1fr;}
+.kgcalc-contact-grid{grid-template-columns:1fr;}
+.kgcalc-book-row{gap:14px;}
+.kgcalc-book-cover{width:84px;height:126px;}
+.kgcalc-result{gap:12px;padding:11px 12px;}
+.kgcalc-result-cover{width:46px;height:68px;}
+.kgcalc-book-title{font-size:1.05rem;}
+.kgcalc-cart-totals{flex-direction:column;gap:12px;}
+.kgcalc-cart-item{display:grid;grid-template-columns:20px 42px minmax(0,1fr) 22px;grid-template-rows:auto auto;align-items:center;column-gap:9px;row-gap:5px;padding:12px 10px;}
+.kgcalc-cart-item .kgcalc-book-select{grid-column:1;grid-row:1/3;align-self:center;}
+.kgcalc-cart-item-cover{grid-column:2;grid-row:1/3;width:42px;height:62px;}
+.kgcalc-cart-item-text{grid-column:3;grid-row:1;align-self:end;width:100%;}
+.kgcalc-cart-item-title{line-height:1.3;overflow-wrap:anywhere;}
+.kgcalc-cart-item-price{grid-column:3/5;grid-row:2;align-self:start;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;min-width:0;font-size:.82rem;}
+.kgcalc-cart-item-retail{display:inline;font-size:.68rem;white-space:normal;}
+.kgcalc-cart-item-unconfirmed{text-align:left;max-width:none;}
+.kgcalc-cart-remove{grid-column:4;grid-row:1;align-self:start;justify-self:end;}
+.kgcalc-selection-help{line-height:1.45;margin:0 0 14px;}
+.kgcalc-cart #kgcalc-cart-share-link,.kgcalc-cart .kgcalc-cart-finish-btn{display:flex;width:calc(100% - 46px);margin-left:0;margin-right:46px;box-sizing:border-box;min-height:48px;}
+.kgcalc-cart .kgcalc-cart-finish-btn{margin-top:10px;align-items:center;justify-content:center;padding-left:12px;padding-right:12px;line-height:1.25;}
+}
+</style>
+<!-- BOOK PRICE CALCULATOR -->
+<section class="section" id="faq" style="background:var(--ink2);">
 <div class="reveal">
 <span class="section-tag" data-i18n="faq.tag">Good to Know</span>
 <h2 class="section-title" data-i18n-html="faq.title">Quick Questions,<br/>Straight Answers</h2>
@@ -2187,6 +2236,16 @@ section[id]{scroll-margin-top:72px;}
       "nav.services":"Services","nav.explore":"Explore","nav.quiz":"Find Your Book","nav.calculator":"Price Calculator",
       "nav.reviews":"Reviews","nav.about":"About Us","nav.faq":"FAQ","nav.contact":"Contact","nav.order_cta":"Order Ebook →",
       "lang.label":"Language","lang.search_placeholder":"Search language…",
+      "about.short_title":"More choice. Less to pay.",
+      "about.short_sub":"Affordable eBooks, hard-to-find titles and direct human support — without a subscription.",
+      "services.section_tag":"What We Source",
+      "services.section_eyebrow":"FICTION · NON-FICTION · TEXTBOOKS",
+      "services.section_title":"Books for every kind of reader.",
+      "services.section_sub":"Fiction, non-fiction and textbooks — plus specialist and hard-to-find titles.",
+      "genres.sub_compact":"Browse sample covers across popular genres.",
+      "reviews.sub_compact":"Feedback from readers across our global community.",
+      "process.sub_compact":"Four simple steps from request to delivery.",
+      "quiz.sub_compact":"Answer a few quick questions to get book recommendations.",
 
       "hero.badge":"Trusted by 1,700+ readers across 40+ countries",
       "hero.h1_line1":"Tell us the book you want.","hero.h1_line2":"We help you find the eBooks you need at a price that fits your budget.",
