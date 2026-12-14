@@ -474,6 +474,17 @@ html{scroll-behavior:smooth;}
 .kg-country-indicator button{background:none;border:0;color:var(--gold);font:600 .73rem 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:3px;}
 .kg-country-indicator button:focus{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+/* Desktop copy is shorter; the original compact copy remains on mobile. */
+.hero-h1 .hero-heading-desktop{display:block;}
+.hero-h1 .hero-heading-mobile{display:none;}
+.hero-h1 .accent.hero-accent-desktop{display:block;}
+.hero-h1 .accent.hero-accent-mobile{display:none;}
+.hero-sub .hero-sub-desktop{display:inline;}
+.hero-sub .hero-sub-mobile{display:none;}
+.hero-book-search .hero-search-button-desktop{display:inline;}
+.hero-book-search .hero-search-button-mobile{display:none;}
+.hero-search-note .hero-search-note-desktop{display:inline;}
+.hero-search-note .hero-search-note-mobile{display:none;}
 .hero-quiz-cta{margin-top:17px!important;}
 .hero-calculator-panel{display:none;position:relative;width:min(760px,100%);margin:22px auto 0;padding:22px;border:1px solid rgba(255,217,61,.28);border-radius:20px;background:rgba(13,13,13,.94);text-align:left;box-shadow:0 24px 65px rgba(0,0,0,.38);}
 .hero-calculator-panel.is-open{display:block;animation:heroCalcIn .28s ease both;}
@@ -503,6 +514,16 @@ html{scroll-behavior:smooth;}
 .hero-calculator-close:hover{border-color:var(--gold);color:var(--gold);}
 @keyframes heroCalcIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(max-width:640px){
+  .hero-h1 .hero-heading-desktop{display:none!important;}
+  .hero-h1 .hero-heading-mobile{display:block!important;}
+  .hero-h1 .accent.hero-accent-desktop{display:none!important;}
+  .hero-h1 .accent.hero-accent-mobile{display:block!important;}
+  .hero-sub .hero-sub-desktop{display:none!important;}
+  .hero-sub .hero-sub-mobile{display:inline!important;}
+  .hero-book-search .hero-search-button-desktop{display:none!important;}
+  .hero-book-search .hero-search-button-mobile{display:inline!important;}
+  .hero-search-note .hero-search-note-desktop{display:none!important;}
+  .hero-search-note .hero-search-note-mobile{display:inline!important;}
   .hero-h1{font-size:clamp(2.25rem,11vw,3.4rem)!important;}
   .hero-h1 .accent{font-size:.52em;margin-top:9px;}
   .hero-sub{font-size:.92rem!important;margin-bottom:20px!important;}
@@ -739,17 +760,22 @@ html{scroll-behavior:smooth;}
 <div class="hero-copy">
 <div class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badge">Trusted by 1,700+ readers across 40+ countries</span></div>
 <h1 class="hero-h1">
-    <span>Which book are you looking for?</span>
-<span class="accent">eBooks at a price that fits your budget.</span>
+    <span class="hero-heading-desktop">The eBooks you need.</span>
+    <span class="hero-heading-mobile">Which book are you looking for?</span>
+    <span class="accent hero-accent-desktop">Up to 80% less than retail.</span>
+    <span class="accent hero-accent-mobile">eBooks at a price that fits your budget.</span>
 </h1>
-<p class="hero-sub">Search by title, author or ISBN.</p>
+<p class="hero-sub">
+  <span class="hero-sub-desktop">Can't find a title? Request it directly.</span>
+  <span class="hero-sub-mobile">Search by title, author or ISBN.</span>
+</p>
 <form class="hero-book-search" id="hero-book-search-form">
 <svg aria-hidden="true" class="hero-search-icon" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="21"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
 <label class="sr-only" for="hero-book-search-input">Search for a book</label>
-<input autocomplete="off" id="hero-book-search-input" placeholder="Title, author or ISBN" type="search"/>
-<button type="submit">Search</button>
+<input autocomplete="off" id="hero-book-search-input" placeholder="Book title, author or ISBN" type="search"/>
+<button type="submit"><span class="hero-search-button-desktop">Search Your Book</span><span class="hero-search-button-mobile">Search</span></button>
 </form>
-<p class="hero-search-note">Instant estimate • No sign-up</p>
+<p class="hero-search-note"><span class="hero-search-note-desktop">No account needed.</span><span class="hero-search-note-mobile">Instant estimate • No sign-up</span></p>
 <div class="kg-country-indicator" id="kg-country-indicator" aria-live="polite">
 <span id="kg-country-label">Detecting your country…</span>
 <button id="kg-country-change" type="button">Change</button>
@@ -2162,11 +2188,11 @@ section[id]{scroll-margin-top:72px;}
       "nav.reviews":"Reviews","nav.about":"About Us","nav.faq":"FAQ","nav.contact":"Contact","nav.order_cta":"Order Ebook →",
       "lang.label":"Language","lang.search_placeholder":"Search language…",
 
-      "hero.badge":"Helping readers around the world find the eBooks they need",
+      "hero.badge":"Trusted by 1,700+ readers across 40+ countries",
       "hero.h1_line1":"Tell us the book you want.","hero.h1_line2":"We help you find the eBooks you need at a price that fits your budget.",
       "hero.sub":"Up to 80% off retail  •  Delivered in about 10 minutes",
       "hero.cta_get":"Get Your eBook →","hero.cta_check":"Check Book Price →","hero.cta_explore":"Explore Books →",
-      "hero.quiz_cta_q":"Not sure what to read?","hero.quiz_cta_link":"Find Your Next Book →",
+      "hero.quiz_cta_q":"Not sure what to read?","hero.quiz_cta_link":"Get a book recommendation →",
 
       "services.tag":"Which Book Are You Looking For?","services.eyebrow":"WHAT WE OFFER",
       "services.title":"Tell Us the Title.<br/>We Source It.",
