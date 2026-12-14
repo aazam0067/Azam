@@ -986,8 +986,9 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 .kgcalc-quote-id{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);margin-bottom:6px;letter-spacing:.02em;}
 .kgcalc-quote-hint{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:20px;}
 .kgcalc-contact-title{font-size:.95rem;font-weight:600;color:var(--wh);margin-bottom:14px;}
-.kgcalc-contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.kgcalc-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
 .kgcalc-contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--wh);font-size:.85rem;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s;font-family:'Inter',sans-serif;}
+.kgcalc-contact-emoji{font-size:1.05rem;line-height:1;}
 .kgcalc-contact-btn:hover{border-color:rgba(255,217,61,.4);transform:translateY(-2px);}
 .kgcalc-toast{margin-top:14px;font-size:.8rem;color:var(--gold);min-height:0;}
 .kgcalc-toast:empty{display:none;}
@@ -7503,13 +7504,11 @@ function toggleFaq(el){
           (book.edition ? '<div class="kgcalc-book-meta"><span class="kgcalc-pill">' + escapeHtml(book.edition) + '</span></div>' : '') +
         '</div>' +
       '</div>' +
-      '<p class="kgcalc-notfound-msg">We couldn\'t confirm a current price for ' +
-        (book.exactEdition ? 'this exact edition' : 'this title') +
-        ' in ' + escapeHtml(selectedCountry.name) + ' right now. Message us directly and our team will check it and get back to you.</p>' +
+      '<p class="kgcalc-notfound-msg">We couldn\'t find a price for this book.</p>' +
       '<div class="kgcalc-contact-title">DM us:</div>' +
       '<div class="kgcalc-contact-grid">' +
         contactButtonHtml('whatsapp', 'WhatsApp') +
-        contactButtonHtml('facebook', 'Facebook') +
+        contactButtonHtml('facebook', 'Messenger') +
         
         contactButtonHtml('email', 'Email') +
       '</div>' +
@@ -7560,10 +7559,19 @@ function toggleFaq(el){
       return;
     }
 
-    const url = FACEBOOK_URL;
     copyToClipboard(book.title + editionNote);
-    if (toast) toast.textContent = 'Copied "' + book.title + editionNote + '" — paste it when you message us.';
-    window.open(url, '_blank', 'noopener');
+    if (toast) toast.textContent = 'Book title copied. Paste it in Messenger.';
+    window.open(FACEBOOK_URL, '_blank', 'noopener');
+    notifyFacebookContact({
+      country: selectedCountry ? selectedCountry.name : '',
+      priceStatus: 'Price not confirmed',
+      books: [{
+        title: book.title,
+        author: book.author || '',
+        edition: book.edition || '',
+        isbn: book.isbn || ''
+      }]
+    });
   }
 
   function logInquiry(book){
@@ -7835,14 +7843,10 @@ function toggleFaq(el){
         '<div><span>' + window.kgI18n.t('calc.kg_total') + '</span><b>' + formatMoney(totals.kgTotal, totals.currency) + '</b></div>' +
       '</div>' +
       cartUnconfirmedNoteHtml(items, totals) +
-      '<h3 class="kgcalc-request-heading">Choose how to request your books</h3>' +
-      '<p class="kgcalc-request-intro">Select one of the contact options below to message Kitab Guru. We will confirm availability, payment and delivery with you directly in that conversation.</p>' +
-      '<div class="kgcalc-request-notice">This website does not collect payment or deliver the eBooks automatically. Your eBooks will be delivered through the inbox or email you choose below.</div>' +
-      '<div class="kgcalc-contact-title">Where would you like to message us?</div>' +
-      '<p class="kgcalc-channel-help"><strong>WhatsApp and Email:</strong> your selected book details are filled in automatically.<br><strong>Facebook:</strong> send us the book names after the chat opens.</p>' +
+      '<h3 class="kgcalc-request-heading">DM us to request these books</h3>' +
       '<div class="kgcalc-contact-grid">' +
         contactButtonHtml('whatsapp', 'WhatsApp') +
-        contactButtonHtml('facebook', 'Facebook') +
+        contactButtonHtml('facebook', 'Messenger') +
         
         contactButtonHtml('email', 'Email') +
       '</div>' +
@@ -7883,9 +7887,27 @@ function toggleFaq(el){
       return;
     }
 
-    const url = FACEBOOK_URL;
-    if (toast) toast.textContent = 'Chat opened — please send us the book names to place your request.';
-    window.open(url, '_blank', 'noopener');
+    window.open(FACEBOOK_URL, '_blank', 'noopener');
+    notifyFacebookContact({
+      quoteId: quoteId,
+      country: selectedCountry ? selectedCountry.name : '',
+      currency: totals.currency,
+      retailTotal: totals.retailTotal,
+      kitabGuruTotal: totals.kgTotal,
+      books: items.map(function(it){
+        const ok = it.priceResult && it.priceResult.ok;
+        return {
+          title: it.book.title,
+          author: it.book.author || '',
+          isbn: it.book.isbn || '',
+          format: ok ? it.priceResult.format : 'Not confirmed',
+          currency: ok ? it.priceResult.currency : totals.currency,
+          retailPrice: it.prices ? it.prices.retail : null,
+          kitabGuruPrice: it.prices ? it.prices.kgPrice : null,
+          priceSource: ok ? it.priceResult.sourceLabel : ''
+        };
+      })
+    });
   }
 
   // ── Quote ID + save to Google Sheets ────────────────────────────────
@@ -7938,14 +7960,10 @@ function toggleFaq(el){
     if (!box) return;
     box.classList.remove('kgcalc-hidden');
     box.innerHTML =
-      '<h3 class="kgcalc-request-heading">How would you like to request this book?</h3>' +
-      '<p class="kgcalc-request-intro">Choose a contact option below to message Kitab Guru. We will confirm the book, payment and delivery with you directly in that conversation.</p>' +
-      '<div class="kgcalc-request-notice">This website does not collect payment or deliver the eBook automatically. Your eBook will be delivered through the inbox or email you choose below.</div>' +
-      '<div class="kgcalc-contact-title">Where would you like to message us?</div>' +
-      '<p class="kgcalc-channel-help"><strong>WhatsApp and Email:</strong> the book details are filled in automatically.<br><strong>Facebook:</strong> send us the book name after the chat opens.</p>' +
+      '<h3 class="kgcalc-request-heading">DM us to request this book</h3>' +
       '<div class="kgcalc-contact-grid">' +
         contactButtonHtml('whatsapp', 'WhatsApp') +
-        contactButtonHtml('facebook', 'Facebook') +
+        contactButtonHtml('facebook', 'Messenger') +
         
         contactButtonHtml('email', 'Email') +
       '</div>' +
@@ -7957,7 +7975,10 @@ function toggleFaq(el){
   }
 
   function contactButtonHtml(key, label){
-    return '<button class="kgcalc-contact-btn" data-contact="' + key + '" type="button">' + label + '</button>';
+    const emoji = { whatsapp: '🟢', facebook: '💬', email: '✉️' }[key] || '';
+    return '<button class="kgcalc-contact-btn" data-contact="' + key + '" type="button">' +
+      '<span class="kgcalc-contact-emoji" aria-hidden="true">' + emoji + '</span>' +
+      '<span>' + label + '</span></button>';
   }
 
   function handleContactClick(method, book){
@@ -7980,10 +8001,25 @@ function toggleFaq(el){
       return;
     }
 
-    // Facebook does not support reliable pre-filled messages from a plain profile link, so explain the next action clearly.
-    const url = FACEBOOK_URL;
-    if (toast) toast.textContent = 'Chat opened — please send us the book name to place your request.';
-    window.open(url, '_blank', 'noopener');
+    const quote = currentQuote || {};
+    copyToClipboard(book.title);
+    if (toast) toast.textContent = 'Book title copied. Paste it in Messenger.';
+    window.open(FACEBOOK_URL, '_blank', 'noopener');
+    notifyFacebookContact({
+      quoteId: quote.quoteId || '',
+      country: quote.country || (selectedCountry ? selectedCountry.name : ''),
+      currency: quote.currency || '',
+      books: [{
+        title: book.title,
+        author: book.author || '',
+        isbn: book.isbn || '',
+        format: quote.format || '',
+        currency: quote.currency || '',
+        retailPrice: quote.retailPrice,
+        kitabGuruPrice: quote.kitabGuruPrice,
+        priceSource: quote.priceSource || ''
+      }]
+    });
   }
 
   function copyToClipboard(text){
@@ -8022,6 +8058,14 @@ function toggleFaq(el){
   function updateContactMethod(quoteId, method){
     if (!apiConfigured()) return;
     postToAppsScript({ action: 'updateContactMethod', quoteId: quoteId, contactMethod: method });
+  }
+
+  function notifyFacebookContact(data){
+    if (!apiConfigured()) return;
+    postToAppsScript(Object.assign({}, data, {
+      action: 'facebookContact',
+      contactMethod: 'Facebook Messenger'
+    }));
   }
 
   async function getCachedPrice(book, country){
