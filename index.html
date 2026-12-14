@@ -737,6 +737,40 @@ html{scroll-behavior:smooth;}
 @media(max-width:900px){.why-points-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.why-points-grid{gap:9px;margin:22px auto 16px;}.why-point{padding:16px 13px;}.why-point-icon{width:36px;height:36px;margin-bottom:10px;}.why-point h3{font-size:.88rem;}.why-point p{font-size:.75rem;}.compare-details-summary{align-items:flex-start;flex-direction:column;gap:6px;}}
 </style>
+
+<style id="kg-mobile-language-dropdown-fix">
+/* Keep the language chooser fully visible on phones, including RTL layouts. */
+@media (max-width: 900px) {
+  .kglang-mobile-row {
+    position: relative;
+    width: 100%;
+    justify-content: center;
+  }
+  .kglang-mobile-row .kglang-panel {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: min(250px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+  }
+  .kglang-mobile-row .kglang-list,
+  .kglang-mobile-row .kglang-opt {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kglang-mobile-row .kglang-opt {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .kglang-mobile-row .kglang-native,
+  .kglang-mobile-row .kglang-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
+
 </head>
 <body id="top">
 <!-- NAV -->
