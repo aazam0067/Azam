@@ -8019,11 +8019,9 @@ function toggleFaq(el){
 
   // Finalizes whatever's in `items` as one order. A single-book order
   // (the common case — nobody ever clicked "add another book") reuses the
-  // original single-book quote flow byte-for-byte, so nothing changes for
-  // most customers. Two or more books becomes one shared Quote ID, saved
-  // as one row per book (so every book still gets its own Reference Link/
-  // price-source columns in the Sheet), with one combined order summary
-  // and contact flow shown to the customer.
+  // original single-book quote flow. Multi-book orders share one Quote ID
+  // and show one combined order summary. Quote rows are saved only after
+  // the visitor explicitly chooses Facebook Messenger.
   function finalizeOrder(items){
     if (!items.length) return;
 
@@ -8062,7 +8060,7 @@ function toggleFaq(el){
   // Renders the "Order ID + choose a channel" confirmation screen for two
   // or more books. Pulled out of finalizeOrder so a language switch can
   // redraw it (see the kg-lang-changed listener below) without generating
-  // a new Order ID or re-saving the quote.
+  // a new Order ID. Quote rows are not saved until Messenger is selected.
   function renderOrderConfirmation(items, quoteId, totals){
     lastOrderConfirmation = { mode: 'cart', items: items, quoteId: quoteId, totals: totals };
 
@@ -8160,7 +8158,7 @@ function toggleFaq(el){
     });
   }
 
-  // ── Quote ID + save to Google Sheets ────────────────────────────────
+  // ── Quote ID + save after Messenger selection ───────────────────────
   function makeQuoteId(){
     const d = new Date();
     const y = d.getFullYear();
@@ -8201,7 +8199,7 @@ function toggleFaq(el){
   // Renders the "Order ID + choose a channel" box under a single-book price
   // card. Pulled out of getQuote so a language switch can redraw it (see
   // the kg-lang-changed listener below) without generating a new Order ID
-  // or re-saving the quote.
+  // or saving a quote before the visitor chooses a contact channel.
   function renderQuoteBox(quoteId, book){
     lastOrderConfirmation = { mode: 'single', quoteId: quoteId, book: book };
 
