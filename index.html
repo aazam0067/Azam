@@ -6945,7 +6945,7 @@ function toggleFaq(el){
     const message = String(msg || '');
     el.status.textContent = message;
     el.status.classList.toggle('kgcalc-status-error', !!isError);
-    const isLoading = !isError && /\\b(searching|finding|checking|loading|fetching|detecting|looking up)\\b|…/i.test(message);
+    const isLoading = !isError && /(searching|finding|checking|loading|fetching|detecting|looking up)|…/i.test(message);
     el.status.classList.toggle('kgcalc-status-loading', isLoading);
   }
 
