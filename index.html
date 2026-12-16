@@ -1912,6 +1912,9 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 .kgcalc-status{font-size:.88rem;color:rgba(255,255,255,.6);margin:18px 0 0;min-height:0;}
 .kgcalc-status.kgcalc-status-error{color:#ff8a80;}
 .kgcalc-status:empty{display:none;}
+.kgcalc-status-loading::after,.kg-country-loading::after{content:'•••';display:inline-block;margin-left:8px;color:var(--gold);letter-spacing:3px;animation:kgcalc-status-dots 1s ease-in-out infinite;}
+@keyframes kgcalc-status-dots{0%,100%{opacity:.25;transform:translateY(0);}50%{opacity:1;transform:translateY(-2px);}}
+@media(prefers-reduced-motion:reduce){.kgcalc-status-loading::after,.kg-country-loading::after{animation:none;opacity:1;}}
 .kgcalc-auto-lookup-banner{display:flex;align-items:center;gap:12px;background:rgba(255,217,61,.08);border:1.5px solid rgba(255,217,61,.3);border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.92rem;font-weight:600;color:var(--gold);}
 .kgcalc-auto-lookup-spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,217,61,.25);border-top-color:var(--gold);flex-shrink:0;animation:kgcalc-spin .8s linear infinite;}
 @keyframes kgcalc-spin{to{transform:rotate(360deg);}}
@@ -1932,6 +1935,10 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 .kgcalc-price-box-label{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;}
 .kgcalc-price-box-value{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--wh);}
 .kgcalc-price-box.kgcalc-kg .kgcalc-price-box-value{color:var(--gold);}
+.kgcalc-price-grid-single{grid-template-columns:1fr;}
+.kgcalc-price-grid-single .kgcalc-price-box{padding:20px 18px;}
+.kgcalc-price-grid-single .kgcalc-price-box-value{font-size:1.9rem;}
+.kgcalc-price-box-note{margin-top:5px;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.48);letter-spacing:.02em;}
 .kgcalc-price-box-strike{text-decoration:line-through;opacity:.5;font-size:.95rem;}
 .kgcalc-savings{text-align:center;margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.75);}
 .kgcalc-notfound-msg{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;margin:18px 0 22px;text-align:center;}
@@ -1980,13 +1987,16 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 .kgcalc-cart-item-title{font-size:.88rem;font-weight:600;color:var(--wh);}
 .kgcalc-cart-item-author{font-size:.76rem;color:rgba(255,255,255,.5);margin-top:2px;}
 .kgcalc-cart-item-price{font-size:.85rem;font-weight:600;color:var(--gold);text-align:right;flex-shrink:0;}
-.kgcalc-cart-item-retail{font-weight:400;color:rgba(255,255,255,.4);font-size:.72rem;display:block;}
 .kgcalc-cart-item-unconfirmed{color:rgba(255,255,255,.55);font-weight:500;font-size:.76rem;font-style:italic;text-align:right;display:block;max-width:160px;}
 .kgcalc-cart-remove{background:none;border:0;color:rgba(255,255,255,.35);cursor:pointer;font-size:1rem;padding:2px 4px;flex-shrink:0;line-height:1;}
 .kgcalc-cart-remove:hover{color:#ff8a80;}
 .kgcalc-cart-totals{display:flex;justify-content:space-between;gap:16px;padding:16px;background:rgba(255,217,61,.06);border-radius:12px;margin-bottom:14px;}
 .kgcalc-cart-totals div{display:flex;flex-direction:column;gap:4px;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.5);}
 .kgcalc-cart-totals b{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gold);letter-spacing:0;text-transform:none;}
+.kgcalc-cart-total-to-pay{justify-content:flex-start;padding:18px 20px;background:rgba(255,217,61,.09);border:1px solid rgba(255,217,61,.18);}
+.kgcalc-cart-total-to-pay div{gap:5px;font-size:.72rem;letter-spacing:.08em;color:rgba(255,255,255,.58);}
+.kgcalc-cart-total-to-pay b{font-size:1.8rem;line-height:1.2;}
+.kgcalc-cart-total-to-pay small{font-size:.7rem;font-weight:500;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.42);}
 .kgcalc-cart-note{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6;margin:0 0 18px;}
 .kgcalc-cart-finish-btn{width:100%;border:0;cursor:pointer;}
 .kgcalc-cart-finish-btn:disabled{opacity:.42;cursor:not-allowed;}
@@ -2009,7 +2019,6 @@ select.kgcalc-select{appearance:none;-webkit-appearance:none;background-image:ur
 .kgcalc-cart-item-text{grid-column:3;grid-row:1;align-self:end;width:100%;}
 .kgcalc-cart-item-title{line-height:1.3;overflow-wrap:anywhere;}
 .kgcalc-cart-item-price{grid-column:3/5;grid-row:2;align-self:start;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;min-width:0;font-size:.82rem;}
-.kgcalc-cart-item-retail{display:inline;font-size:.68rem;white-space:normal;}
 .kgcalc-cart-item-unconfirmed{text-align:left;max-width:none;}
 .kgcalc-cart-remove{grid-column:4;grid-row:1;align-self:start;justify-self:end;}
 .kgcalc-selection-help{line-height:1.45;margin:0 0 14px;}
@@ -6933,8 +6942,11 @@ function toggleFaq(el){
 
   // ── Search (Open Library — free, keyless, used for search only) ────
   function setStatus(msg, isError){
-    el.status.textContent = msg || '';
+    const message = String(msg || '');
+    el.status.textContent = message;
     el.status.classList.toggle('kgcalc-status-error', !!isError);
+    const isLoading = !isError && /\\b(searching|finding|checking|loading|fetching|detecting|looking up)\\b|…/i.test(message);
+    el.status.classList.toggle('kgcalc-status-loading', isLoading);
   }
 
   // Bring the next action into view after every state change. The offset
@@ -6954,6 +6966,7 @@ function toggleFaq(el){
 
   function updateCountryIndicator(country){
     if (!el.countryLabel) return;
+    el.countryLabel.classList.remove('kg-country-loading');
     el.countryLabel.textContent = country
       ? 'Prices for ' + country.name + ' (' + country.currency + ')'
       : 'Country not detected';
@@ -6998,7 +7011,10 @@ function toggleFaq(el){
     }
 
     countryDetectionPending = true;
-    if (el.countryLabel) el.countryLabel.textContent = 'Detecting your country…';
+    if (el.countryLabel) {
+      el.countryLabel.textContent = 'Detecting your country…';
+      el.countryLabel.classList.add('kg-country-loading');
+    }
     const controller = new AbortController();
     const timeoutId = window.setTimeout(function(){ controller.abort(); }, 4500);
 
@@ -7724,17 +7740,13 @@ function toggleFaq(el){
             escapeHtml(book.edition || book.title) + '</b>). The price below is for a different available listing of this book instead (<b>' +
             escapeHtml(priceResult.offEditionTitle) + '</b>) — see the source link to check it. <a href="#contact">Reach out to us</a> if you specifically need the edition you searched.</p>'
         : '') +
-      '<div class="kgcalc-price-grid">' +
-        '<div class="kgcalc-price-box">' +
-          '<div class="kgcalc-price-box-label">' + window.kgI18n.t('calc.retail_price') + '</div>' +
-          '<div class="kgcalc-price-box-value">' + formatMoney(retail, priceResult.currency) + '</div>' +
-        '</div>' +
+      '<div class="kgcalc-price-grid kgcalc-price-grid-single">' +
         '<div class="kgcalc-price-box kgcalc-kg">' +
-          '<div class="kgcalc-price-box-label">' + window.kgI18n.t('calc.kg_price') + '</div>' +
+          '<div class="kgcalc-price-box-label">Amount to pay</div>' +
           '<div class="kgcalc-price-box-value">' + formatMoney(kgPrice, priceResult.currency) + '</div>' +
+          '<div class="kgcalc-price-box-note">Kitab Guru price</div>' +
         '</div>' +
       '</div>' +
-      '<div class="kgcalc-savings">' + window.kgI18n.t('calc.you_save') + ' <b>' + formatMoney(savings, priceResult.currency) + ' (' + discountPct + '%)</b></div>' +
       '<div class="kgcalc-source-note">' + window.kgI18n.t('calc.price_source') + ' ' + escapeHtml(priceResult.sourceLabel) +
         (priceResult.referenceLink
           ? ' — <a class="kgcalc-source-link" href="' + escapeHtml(priceResult.referenceLink) + '" rel="noopener" target="_blank">' + window.kgI18n.t('calc.view_source') + '</a>'
@@ -7987,11 +7999,18 @@ function toggleFaq(el){
       '</div>' +
       '<div class="kgcalc-cart-item-price">' +
         (ok
-          ? '<span>Kitab Guru ' + formatMoney(it.prices.kgPrice, it.priceResult.currency) + '</span><span class="kgcalc-cart-item-retail">' + window.kgI18n.t('calc.retail_price') + ' ' + formatMoney(it.prices.retail, it.priceResult.currency) + '</span>'
+          ? '<span>Kitab Guru price: ' + formatMoney(it.prices.kgPrice, it.priceResult.currency) + '</span>'
           : '<span class="kgcalc-cart-item-unconfirmed">' + window.kgI18n.t('calc.cart_item_unconfirmed') + '</span>') +
       '</div>' +
       (removable ? '<button type="button" class="kgcalc-cart-remove" data-cart-index="' + index + '" aria-label="Remove ' + escapeHtml(it.book.title) + '">✕</button>' : '') +
     '</li>';
+  }
+
+  function cartPayableTotalHtml(totals){
+    const label = totals.unconfirmed ? 'Current total (priced books)' : 'Total to pay';
+    return '<div class="kgcalc-cart-totals kgcalc-cart-total-to-pay">' +
+      '<div><span>' + label + '</span><b>' + formatMoney(totals.kgTotal, totals.currency) + '</b><small>Kitab Guru total</small></div>' +
+    '</div>';
   }
 
   function renderCartSummary(){
@@ -8012,10 +8031,7 @@ function toggleFaq(el){
       '<div class="kgcalc-cart-head">' + window.kgI18n.t('calc.your_order') + ' — ' + cart.length + ' ' + bookWord + '</div>' +
       '<div class="kgcalc-cart-selectbar"><label class="kgcalc-select-all"><input class="kgcalc-book-select" id="kgcalc-select-all" type="checkbox" ' + (selectedItems.length === cart.length ? 'checked' : '') + '/> Select all books</label><span>' + selectedItems.length + ' of ' + cart.length + ' selected</span></div>' +
       '<ul class="kgcalc-cart-list">' + cart.map(function(it, i){ return cartItemRowHtml(it, i, true); }).join('') + '</ul>' +
-      '<div class="kgcalc-cart-totals">' +
-        '<div><span>Selected retail total</span><b>' + formatMoney(totals.retailTotal, totals.currency) + '</b></div>' +
-        '<div><span>Selected Kitab Guru total</span><b>' + formatMoney(totals.kgTotal, totals.currency) + '</b></div>' +
-      '</div>' +
+      cartPayableTotalHtml(totals) +
       cartUnconfirmedNoteHtml(selectedItems, totals) +
       '<p class="kgcalc-selection-help">Untick any book you do not want before sending your request.</p>' +
       '<button class="kgcalc-share-btn" id="kgcalc-cart-share-link" type="button">Copy Share Link</button>' +
@@ -8102,10 +8118,7 @@ function toggleFaq(el){
     el.cart.innerHTML =
       '<div class="kgcalc-cart-head">' + window.kgI18n.t('calc.order_head') + ' — ' + items.length + ' ' + (items.length === 1 ? window.kgI18n.t('calc.book_one') : window.kgI18n.t('calc.book_many')) + '</div>' +
       '<ul class="kgcalc-cart-list">' + items.map(function(it){ return cartItemRowHtml(it, null, false); }).join('') + '</ul>' +
-      '<div class="kgcalc-cart-totals">' +
-        '<div><span>' + window.kgI18n.t('calc.retail_total') + '</span><b>' + formatMoney(totals.retailTotal, totals.currency) + '</b></div>' +
-        '<div><span>' + window.kgI18n.t('calc.kg_total') + '</span><b>' + formatMoney(totals.kgTotal, totals.currency) + '</b></div>' +
-      '</div>' +
+      cartPayableTotalHtml(totals) +
       cartUnconfirmedNoteHtml(items, totals) +
       '<h3 class="kgcalc-request-heading">DM us to request these books</h3>' +
       '<div class="kgcalc-contact-grid">' +
